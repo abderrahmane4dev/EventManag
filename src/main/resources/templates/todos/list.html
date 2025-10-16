@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo List</title>
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    <tr th:each="todo : ${todos}">
+        <td th:text="${todo.id}"></td>
+        <td th:text="${todo.name}"></td>
+        <td th:text="${todo.location}"></td>
+        <td th:text="${todo.date}"></td>
+        <td th:text="${todo.time}"></td>
+        <td><a th:href="@{/todos/{id}/edit(id=${todo.id})}">Edit</a></td>
+        <td><a th:href="@{/todos/{id}/delete(id=${todo.id})}">Delete</a></td>
+    </tr>
+</table>
+
+<br/>
+
+<a th:href="@{/todos/new}">Add New Todo</a>
+
+</body>
+</html>

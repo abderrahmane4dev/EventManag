@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Todo</title>
+</head>
+<body>
+
+<h2>Edit Todo</h2>
+
+<form method="post" th:action="@{/todos/{id}/edit(id=${todo.id})}" th:object="${todo}">
+    <input type="hidden" th:field="*{id}" />
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" th:field="*{name}" required />
+    <br/>
+
+    <label for="location">Location:</label>
+    <input type="text" id="location" name="location" th:field="*{location}" />
+    <br/>
+
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date" th:field="*{date}" />
+    <br/>
+
+    <label for="time">Time:</label>
+    <input type="time" id="time" name="time" th:field="*{time}" />
+    <br/>
+
+    <input type="submit" value="Save" />
+</form>
+
+<br/>
+
+<a th:href="@{/todos}">Back to Todo List</a>
+
+</body>
+</html>
